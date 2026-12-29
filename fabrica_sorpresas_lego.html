@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769c2">
+<title>Nuestra pequeña fábrica de sorpresas</title>
+<style>
+:root{--red:#e32636;--yellow:#ffd52a;--blue:#1671c9;--green:#39a96b;--ink:#202b45}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(155deg,#cceeff,#fff2c4 52%,#ffdce4);overflow-x:hidden}
+main{width:min(100% - 28px,720px);margin:auto;padding:22px 0 36px;text-align:center}
+header .eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#42638b;font-size:.75rem}
+h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.05;margin:8px 0;color:#163c70;text-shadow:2px 3px 0 #fff}
+.lead{margin:0 auto 16px;max-width:540px;line-height:1.5}
+.factory{position:relative;overflow:hidden;min-height:330px;border:5px solid white;border-radius:26px;background:linear-gradient(#8ddcff 0 58%,#b7e9a5 58% 100%);box-shadow:0 15px 38px #244b7224}
+.cloud{position:absolute;top:30px;left:8%;font-size:2.4rem;opacity:.85;animation:drift 8s ease-in-out infinite alternate}
+.cloud.c2{left:auto;right:10%;top:62px;font-size:1.8rem;animation-delay:-3s}
+.sun{position:absolute;right:13%;top:18px;width:48px;height:48px;border-radius:50%;background:#ffe35c;box-shadow:0 0 0 10px #ffe35c33,0 0 28px #ffe35c99}
+.factory-building{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:min(78%,440px);height:185px;background:#f5f7ff;border:6px solid #31547a;border-radius:12px 12px 8px 8px;box-shadow:inset 0 -13px #d7e5f3}
+.roof{position:absolute;left:-18px;right:-18px;top:-27px;height:34px;background:var(--red);border:5px solid #9e1e2a;border-radius:9px}
+.roof:before,.roof:after{content:"";position:absolute;top:-10px;width:28px;height:12px;border-radius:8px 8px 0 0;background:#ff6570;border:3px solid #9e1e2a}
+.roof:before{left:35px}.roof:after{right:35px}
+.sign{position:absolute;top:15px;left:50%;transform:translateX(-50%);background:var(--yellow);border:4px solid #d6a900;border-radius:8px;padding:5px 13px;font-weight:950;white-space:nowrap;color:#34405b}
+.window{position:absolute;top:65px;width:62px;height:55px;background:#8cddff;border:5px solid #31547a;border-radius:7px}
+.window.left{left:20px}.window.right{right:20px}
+.door{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:82px;height:90px;background:#efb34c;border:5px solid #31547a;border-bottom:0;border-radius:10px 10px 0 0}
+.door:after{content:"";position:absolute;right:9px;top:45px;width:8px;height:8px;background:#31547a;border-radius:50%}
+.belt{position:absolute;left:4%;right:4%;bottom:26px;height:23px;background:#4d6078;border:4px solid #2d405b;border-radius:20px}
+.belt:after{content:"";position:absolute;inset:3px 8px;background:repeating-linear-gradient(90deg,#a9b8c9 0 12px,transparent 12px 22px);border-radius:10px;animation:conveyor .7s linear infinite}
+.mini{position:absolute;bottom:45px;left:12%;font-size:2.6rem;z-index:2;animation:bob 1.8s ease-in-out infinite}
+.brick{position:absolute;width:48px;height:25px;border-radius:6px;bottom:52px;z-index:2;box-shadow:inset 0 -5px #0002;animation:travel 5s linear infinite}
+.brick:before{content:"";position:absolute;top:-7px;left:8px;width:12px;height:8px;border-radius:5px 5px 0 0;background:inherit;box-shadow:17px 0 0 currentColor}
+.brick.b1{background:var(--red);color:var(--red);left:32%;animation-delay:-1s}
+.brick.b2{background:var(--yellow);color:var(--yellow);left:48%;animation-delay:-3s}
+.brick.b3{background:var(--blue);color:var(--blue);left:64%;animation-delay:-4s}
+.sparkle{position:absolute;z-index:3;font-size:1.4rem;animation:twinkle 1.2s ease-in-out infinite alternate}
+.sparkle.s1{top:30%;left:16%}.sparkle.s2{top:42%;right:16%;animation-delay:.5s}
+.panel{background:#ffffffdf;border:3px solid white;border-radius:22px;padding:20px;margin:18px auto 0;box-shadow:0 10px 28px #244b721c}
+.step{display:none;animation:appear .5s ease both}.step.active{display:block}
+.step h2{margin:0 0 8px;color:#d92735;font-size:1.45rem}
+.step p{line-height:1.6;margin:8px auto;max-width:570px}
+.action{border:0;border-radius:999px;padding:13px 22px;margin-top:12px;background:var(--blue);color:white;font:800 1rem system-ui;box-shadow:0 5px 0 #0c4c91;cursor:pointer}
+.action:active{transform:translateY(3px);box-shadow:0 2px 0 #0c4c91}
+.scene-emoji{font-size:clamp(3.4rem,14vw,6rem);margin:6px auto;line-height:1.2}
+.machine{display:inline-grid;place-items:center;width:150px;height:115px;background:#ffd84a;border:7px solid #31547a;border-radius:18px;position:relative;box-shadow:inset 0 -12px #d9a900}
+.machine:before{content:"";position:absolute;top:-15px;left:25px;width:25px;height:12px;border-radius:8px 8px 0 0;background:#ffeb83;border:3px solid #31547a}
+.machine .window-machine{width:72px;height:53px;background:#8edbff;border:5px solid #31547a;border-radius:10px;display:grid;place-items:center;font-size:2rem}
+.machine.running{animation:shake .3s linear infinite}
+.progress{display:flex;justify-content:center;gap:6px;margin:14px 0}
+.progress i{width:9px;height:9px;border-radius:50%;background:#c4d1df}
+.progress i.on{background:var(--red);transform:scale(1.2)}
+.letter{background:#fff9e9;border:5px solid var(--yellow);border-radius:18px;padding:20px;text-align:left;margin-top:14px;box-shadow:0 8px 0 #e8b91d}
+.letter h2{text-align:center;color:#d92735;margin:0 0 14px}
+.letter p{line-height:1.7;margin:12px 0}
+.signature{text-align:right;font-weight:900;color:#1769c2}
+.finalline{text-align:center!important;font-weight:900;color:#d92735}
+.hidden{display:none!important}
+footer{font-size:.83rem;color:#536781;margin:18px 0 0}
+@keyframes drift{to{transform:translateX(24px)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes conveyor{to{transform:translateX(-22px)}}@keyframes travel{0%{transform:translateX(-30px)}100%{transform:translateX(290px)}}@keyframes twinkle{to{transform:scale(1.5) rotate(18deg);opacity:.5}}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes shake{25%{transform:rotate(2deg)}75%{transform:rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Una sorpresa hecha con cariño</div>
+<h1>🧱 Nuestra pequeña fábrica de sorpresas</h1>
+<p class="lead">Hay una misión especial en marcha… ¿quieres descubrir qué está construyendo nuestra fábrica?</p>
+</header>
+<section class="factory" aria-label="Fábrica LEGO animada">
+<div class="sun"></div><div class="cloud">☁️</div><div class="cloud c2">☁️</div>
+<div class="factory-building"><div class="roof"></div><div class="sign">FÁBRICA DE SORPRESAS</div><div class="window left"></div><div class="window right"></div><div class="door"></div></div>
+<div class="mini">🧑‍🔧</div><div class="belt"></div><div class="brick b1"></div><div class="brick b2"></div><div class="brick b3"></div>
+<div class="sparkle s1">✨</div><div class="sparkle s2">⭐</div>
+</section>
+<div class="progress" aria-label="Progreso"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<section class="panel">
+<div class="step active" data-step="0">
+<h2>📦 ¡Tenemos una misión secreta!</h2>
+<div class="scene-emoji">🤖🧱</div>
+<p>Un pequeño trabajador LEGO recibió un encargo muy especial: preparar una sorpresa para alguien que merece sonreír.</p>
+<button class="action" data-next>Comenzar la misión</button>
+</div>
+<div class="step" data-step="1">
+<h2>🧑‍🔧 ¡Manos a la obra!</h2>
+<div class="scene-emoji">🤖💡</div>
+<p>Nuestro personaje ya está listo. Ha reunido las piezas más bonitas y ahora necesita poner en marcha la máquina de regalos.</p>
+<button class="action" data-next>Activar la máquina ⚙️</button>
+</div>
+<div class="step" data-step="2">
+<h2>⚙️ Fabricando algo especial…</h2>
+<div class="scene-emoji"><div class="machine" id="machine"><div class="window-machine">🎁</div></div></div>
+<p id="machineText">La máquina está trabajando: pieza por pieza, con mucha ilusión…</p>
+<button class="action" id="build">Construir mi regalo</button>
+</div>
+<div class="step" data-step="3">
+<h2>🎁 ¡La cajita está lista!</h2>
+<div class="scene-emoji" id="gift">🎁</div>
+<p>La fábrica terminó su trabajo. Dentro hay unas palabras preparadas especialmente para ti.</p>
+<button class="action" id="openGift">Abrir la cajita ❤️</button>
+</div>
+<div class="step" data-step="4">
+<h2>💌 Una sorpresa para ti</h2>
+<div class="letter">
+<h2>🧱 Un regalo construido para ti</h2>
+<p>A veces, entre tantas piezas de la vida, aparecen personas que hacen que todo sea más bonito.</p>
+<p>Hoy nuestra pequeña fábrica LEGO preparó algo especial para ti. Cada pieza lleva un poquito de ilusión, cada detalle fue elegido con cariño y cada ladrillo representa un deseo de verte sonreír.</p>
+<p>Espero que cuando tengas este regalo en tus manos, sientas lo bonito que es recibir un detalle pensado especialmente para ti.</p>
+<p>Nunca dejes de construir tus sueños, de coleccionar momentos felices y de encontrar motivos para sonreír.</p>
+<p><strong>Porque hay regalos que se entregan en una caja, pero el cariño que llevan dentro no tiene tamaño. ❤️</strong></p>
+<p class="signature">Con mucho cariño,<br>Valesita ☀️</p>
+<p class="finalline">«Esta construcción tiene tu nombre, porque los regalos especiales merecen personas especiales». ❤️</p>
+</div>
+<button class="action" id="restart">Volver a vivir la sorpresa ↻</button>
+</div>
+</section>
+<footer>Una pequeña construcción de cariño, pieza por pieza. 🧱</footer>
+</main>
+<script>
+const steps=[...document.querySelectorAll('.step')],dots=[...document.querySelectorAll('.progress i')];let current=0;
+function show(n){current=n;steps.forEach((s,i)=>s.classList.toggle('active',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
+const machine=document.getElementById('machine'),machineText=document.getElementById('machineText'),build=document.getElementById('build');
+build.addEventListener('click',()=>{machine.classList.add('running');machineText.textContent='¡Clac, clac, clac! Las piezas se están uniendo…';build.disabled=true;build.textContent='Construyendo…';setTimeout(()=>{machine.classList.remove('running');machineText.textContent='¡Listo! La sorpresa ya está construida.';build.textContent='Ver la cajita 🎁';build.disabled=false;build.onclick=()=>show(3)},1800)});
+document.getElementById('openGift').addEventListener('click',()=>{document.getElementById('gift').textContent='💝';show(4);confetti()});
+document.getElementById('restart').addEventListener('click',()=>{build.onclick=null;build.disabled=false;build.textContent='Construir mi regalo';machineText.textContent='La máquina está trabajando: pieza por pieza, con mucha ilusión…';document.getElementById('gift').textContent='🎁';show(0)});
+function confetti(){const colors=['#e32636','#ffd52a','#1671c9','#39a96b'];for(let i=0;i<48;i++){const x=document.createElement('span');x.textContent=i%3?'✦':'♥';x.style.cssText=`position:fixed;z-index:20;top:-20px;left:${Math.random()*100}vw;color:${colors[i%4]};font-size:${12+Math.random()*18}px;pointer-events:none;animation:drop ${2+Math.random()*2}s linear forwards`;document.body.append(x);setTimeout(()=>x.remove(),4300)}}
+const style=document.createElement('style');style.textContent='@keyframes drop{to{transform:translateY(110vh) rotate(720deg);opacity:0}}';document.head.append(style);
+</script>
+</body>
+</html>
